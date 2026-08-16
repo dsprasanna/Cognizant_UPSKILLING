@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <title>Local Community Event Portal</title>
+  </head>
+
+  <body>
+    <h1>Local Community Event Portal</h1>
+
+    <p>View and register for upcoming community events.</p>
+
+    <!-- Event Filter -->
+
+    <label for="category"> Filter by Category: </label>
+
+    <select id="category" onchange="filterEvents()">
+      <option value="all">All</option>
+      <option value="Music">Music</option>
+      <option value="Workshop">Workshop</option>
+      <option value="Sports">Sports</option>
+    </select>
+
+    <br /><br />
+
+    <!-- Search -->
+
+    <input
+      type="text"
+      id="search"
+      placeholder="Search event by name"
+      onkeydown="searchEvent(event)"
+    />
+
+    <br /><br />
+
+    <!-- Loading -->
+
+    <p id="loading">Loading events...</p>
+
+    <!-- Events -->
+
+    <div id="eventList"></div>
+
+    <br />
+
+    <!-- Registration Form -->
+
+    <h2>Event Registration</h2>
+
+    <form id="registrationForm">
+      <label> Name: </label>
+
+      <input type="text" name="name" required />
+
+      <br /><br />
+
+      <label> Email: </label>
+
+      <input type="email" name="email" required />
+
+      <br /><br />
+
+      <label> Event: </label>
+
+      <select name="event" id="eventSelect" required>
+        <option value="">Select Event</option>
+      </select>
+
+      <br /><br />
+
+      <button type="submit" id="registerBtn">Register</button>
+    </form>
+
+    <p id="formError"></p>
+
+    <p id="formMessage"></p>
+
+    <!-- jQuery -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- JavaScript -->
+
+    <script src="main.js"></script>
+  </body>
+</html>

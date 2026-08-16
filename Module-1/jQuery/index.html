@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <title>jQuery Exercises</title>
+
+    <!-- jQuery using CDN -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!--
+        Local jQuery copy:
+
+        <script src="jquery-3.7.1.min.js"></script>
+
+        Use either the CDN or the local copy.
+    -->
+  </head>
+
+  <body>
+    <h1 id="heading">Original Heading</h1>
+
+    <p id="hello">Hello World!</p>
+
+    <p id="secondPara">This is the second paragraph.</p>
+
+    <button id="changeHeading">Change Heading</button>
+
+    <button id="hidePara">Hide Paragraph</button>
+
+    <hr />
+
+    <!-- jQuery Methods -->
+
+    <h2>jQuery Methods</h2>
+
+    <div class="box">Box 1</div>
+
+    <div class="box">Box 2</div>
+
+    <div class="box">Box 3</div>
+
+    <br />
+
+    <button id="hideBox">Hide</button>
+
+    <button id="showBox">Show</button>
+
+    <button id="fadeOutBox">Fade Out</button>
+
+    <button id="fadeInBox">Fade In</button>
+
+    <button id="toggleBox">Toggle</button>
+
+    <button id="slideBox">Slide</button>
+
+    <hr />
+
+    <!-- DOM Manipulation -->
+
+    <h2>Add Items</h2>
+
+    <input type="text" id="itemInput" placeholder="Enter item" />
+
+    <button id="addItem">Add</button>
+
+    <button id="removeAll">Remove All</button>
+
+    <ul id="itemList"></ul>
+
+    <hr />
+
+    <!-- Events -->
+
+    <h2>Events</h2>
+
+    <button id="colorBtn">Change Color</button>
+
+    <div
+      id="colorBox"
+      style="
+        width: 200px;
+        height: 100px;
+        background-color: white;
+        border: 1px solid black;
+        margin-top: 10px;
+      "
+    >
+      Color Box
+    </div>
+
+    <hr />
+
+    <!-- Mouse Events -->
+
+    <h2>Mouse Events</h2>
+
+    <div
+      id="mouseBox"
+      style="
+        width: 250px;
+        height: 100px;
+        background-color: lightgray;
+        padding: 20px;
+      "
+    >
+      Move the mouse over this box.
+    </div>
+
+    <p id="eventMessage"></p>
+
+    <!-- Keyboard Event -->
+
+    <input type="text" id="keyInput" placeholder="Type something" />
+
+    <p id="keyMessage"></p>
+
+    <script>
+      // Make sure DOM is loaded
+
+      $(document).ready(function () {
+        // ====================================
+        // Exercise 1
+        // ====================================
+
+        console.log($("#hello").text());
+
+        // ====================================
+        // Exercise 2
+        // ====================================
+
+        $("#changeHeading").click(function () {
+          $("#heading").text("Heading Changed Using jQuery");
+        });
+
+        $("#hidePara").click(function () {
+          $("#secondPara").hide();
+        });
+
+        // ====================================
+        // Exercise 3
+        // ====================================
+
+        $("#hideBox").click(function () {
+          $(".box").hide();
+        });
+
+        $("#showBox").click(function () {
+          $(".box").show();
+        });
+
+        $("#fadeOutBox").click(function () {
+          $(".box").fadeOut();
+        });
+
+        $("#fadeInBox").click(function () {
+          $(".box").fadeIn();
+        });
+
+        $("#toggleBox").click(function () {
+          $(".box").toggle();
+        });
+
+        // Bonus:
+        // slideUp, delay and slideDown
+
+        $("#slideBox").click(function () {
+          $(".box").slideUp().delay(1000).slideDown();
+        });
+
+        // ====================================
+        // Exercise 4
+        // ====================================
+
+        $("#addItem").click(function () {
+          var value = $("#itemInput").val();
+
+          if (value != "") {
+            var item = $("<li></li>").text(value);
+
+            $("#itemList").append(item);
+
+            $("#itemInput").val("");
+          }
+        });
+
+        $("#removeAll").click(function () {
+          $("#itemList").empty();
+        });
+
+        // ====================================
+        // Exercise 5
+        // ====================================
+
+        $("#colorBtn").click(function () {
+          $("#colorBox").css("background-color", "red");
+        });
+
+        $("#colorBox").dblclick(function () {
+          $("#colorBox").css("background-color", "white");
+        });
+
+        // ====================================
+        // Exercise 6
+        // ====================================
+
+        $("#mouseBox").click(function () {
+          $("#eventMessage").text("Box was clicked.");
+        });
+
+        $("#mouseBox").dblclick(function () {
+          $("#eventMessage").text("Box was double-clicked.");
+        });
+
+        $("#mouseBox").mouseenter(function () {
+          $("#mouseBox").css("background-color", "lightgreen");
+
+          $("#eventMessage").text("Mouse entered the box.");
+        });
+
+        $("#mouseBox").mouseleave(function () {
+          $("#mouseBox").css("background-color", "lightgray");
+
+          $("#eventMessage").text("Mouse left the box.");
+        });
+
+        $("#keyInput").keypress(function () {
+          $("#keyMessage").text("A key was pressed.");
+        });
+      });
+    </script>
+  </body>
+</html>
